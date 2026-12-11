@@ -81,6 +81,18 @@ Our test: ~70 ms per 2 MP image on a server CPU. With 2–3 cameras of 5 MP, the
 
 Compute is **not** the bottleneck – camera, lighting and mounting are. Training (if any) can be done on any GPU laptop / Google Colab.
 
+
+### Confirmed: hardware = NVIDIA Jetson Orin
+* Any Orin model (Orin Nano 8 GB / Orin NX / AGX Orin) is more than enough. Orin Nano 8 GB is sufficient; NX/AGX only add headroom.
+* Software: JetPack 6 (Ubuntu 22.04), OpenCV for the reference‑compare checks, TensorRT if a small AI model (YOLO / classifier) is added later.
+* Camera connection on Orin:
+  * **USB3** – several USB3 ports; good if cameras are within ~3 m of the Jetson.
+  * **GigE/PoE** – the dev kit has only **one** Ethernet port, so multiple GigE cameras need a small PoE switch (or an extra network card). Cameras are triggered one after another, so one 1 Gb link is enough.
+  * **MIPI‑CSI** ribbon cameras – cheap, but the cable is very short (<1 m) and sensitive to noise; not suitable for a welding cell unless GMSL extenders are used (adds cost).
+* Store images on an **NVMe SSD**, not on an SD card.
+* Use an **industrial enclosure** with dust protection and cooling (welding fumes, spatter).
+* Digital I/O for PLC/tower light: through Jetson GPIO + an isolated relay/opto board, or a USB/Ethernet I/O module or Modbus‑TCP to the PLC.
+
 ### Cameras
 Resolution need: 2 mm tolerance → ≤0.25–0.3 mm/pixel; spot weld (~5–6 mm) → ≥15 px across.
 
